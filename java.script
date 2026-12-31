@@ -4,16 +4,16 @@ const ctx = canvas.getContext("2d");
 
 let rockets = [];
 let particles = [];
+let tapCount = 0;
+let giftOpened = false;
 
 const colors = [
-  "#ffd27d",
-  "#ff8fab",
-  "#fff0c2",
-  "#e8a96b",
-  "#ff5277",
-  "#ffffff",
+  "#ffd27d", "#ff8fab", "#fff0c2",
+  "#e8a96b", "#ff5277", "#ffffff",
   "#c99aff"
 ];
+
+// CANVAS SIZE
 
 function resize() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -30,7 +30,9 @@ function resize() {
 resize();
 window.addEventListener("resize", resize);
 
-// Floating animated hearts
+
+// FLOATING HEARTS
+
 const heartContainer = document.getElementById("floating-hearts");
 
 function createHeart() {
@@ -39,27 +41,28 @@ function createHeart() {
   heart.className = "floating-heart";
 
   const symbols = ["♡", "♥", "❤", "ღ"];
-  heart.textContent = symbols[
-    Math.floor(Math.random() * symbols.length)
-  ];
+
+  heart.textContent =
+    symbols[Math.floor(Math.random() * symbols.length)];
 
   heart.style.left = Math.random() * 100 + "%";
   heart.style.fontSize = (12 + Math.random() * 22) + "px";
   heart.style.animationDuration = (8 + Math.random() * 10) + "s";
-  heart.style.animationDelay = Math.random() * 3 + "s";
 
   heartContainer.appendChild(heart);
 
-  setTimeout(() => heart.remove(), 21000);
+  setTimeout(() => heart.remove(), 19000);
 }
 
-for (let i = 0; i < 22; i++) {
+for (let i = 0; i < 20; i++) {
   setTimeout(createHeart, i * 300);
 }
 
-setInterval(createHeart, 650);
+setInterval(createHeart, 700);
 
-// Firework rockets
+
+// FIREWORKS
+
 function launchRocket() {
   rockets.push({
     x: 30 + Math.random() * (window.innerWidth - 60),
@@ -70,11 +73,8 @@ function launchRocket() {
   });
 }
 
-// Firework explosions
 function explode(x, y, color) {
-  const count = 100;
-
-  for (let i = 0; i < count; i++) {
+  for (let i = 0; i < 100; i++) {
     const angle = Math.random() * Math.PI * 2;
     const speed = Math.random() * 5 + 1;
 
@@ -93,7 +93,6 @@ function explode(x, y, color) {
 function animate() {
   ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-  // Rockets and their glowing trails
   for (let i = rockets.length - 1; i >= 0; i--) {
     const r = rockets[i];
 
@@ -121,7 +120,6 @@ function animate() {
     }
   }
 
-  // Exploding sparks
   for (let i = particles.length - 1; i >= 0; i--) {
     const p = particles[i];
 
@@ -151,16 +149,89 @@ function animate() {
 
 animate();
 
-// Regular fireworks
-setInterval(launchRocket, 650);
+// Background fireworks
+setInterval(launchRocket, 850);
 
-// Opening celebration
-for (let i = 0; i < 12; i++) {
-  setTimeout(launchRocket, i * 250);
+
+// GIFT OPENING: 15 TAPS
+
+function tapGift() {
+  if (giftOpened) return;
+
+  tapCount++;
+
+  const box = document.getElementById("giftBox");
+  const hearts = document.querySelectorAll("#heartProgress span");
+  const count = document.getElementById("tapCount");
+
+  // Fill one heart per tap
+  hearts[tapCount - 1].classList.add("filled");
+
+  count.textContent = tapCount + " / 15";
+
+  // Wiggle the gift
+  box.classList.remove("wiggle");
+
+  void box.offsetWidth;
+
+  box.classList.add("wiggle");
+
+  // Little fireworks every fifth tap
+  if (tapCount % 5 === 0) {
+    launchRocket();
+    setTimeout(launchRocket, 150);
+    createHeart();
+  }
+
+  // Open the gift on tap 15
+  if (tapCount === 15) {
+    giftOpened = true;
+
+    document.getElementById("giftButton").disabled = true;
+
+    box.classList.remove("wiggle");
+    box.classList.add("opened");
+
+    // Grand fireworks celebration
+    for (let i = 0; i < 25; i++) {
+      setTimeout(launchRocket, i * 120);
+    }
+
+    for (let i = 0; i < 20; i++) {
+      setTimeout(createHeart, i * 100);
+    }
+
+    // Reveal New Year greeting
+    setTimeout(() => {
+      const giftScreen = document.getElementById("giftScreen");
+      const welcomeScreen = document.getElementById("welcomeScreen");
+
+      giftScreen.classList.add("hidden");
+      welcomeScreen.classList.remove("hidden");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+      // More fireworks after reveal
+      for (let i = 0; i < 15; i++) {
+        setTimeout(launchRocket, i * 180);
+      }
+
+    }, 1300);
+  }
 }
 
+
+// NEXT CHAPTER
+
 function enterSurprise() {
-  document.getElementById("next").scrollIntoView({
+  const next = document.getElementById("next");
+
+  next.classList.remove("hidden");
+
+  next.scrollIntoView({
     behavior: "smooth"
   });
 
@@ -168,11 +239,11 @@ function enterSurprise() {
 }
 
 function celebrate() {
-  for (let i = 0; i < 16; i++) {
-    setTimeout(launchRocket, i * 180);
+  for (let i = 0; i < 18; i++) {
+    setTimeout(launchRocket, i * 150);
   }
 
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 15; i++) {
     setTimeout(createHeart, i * 200);
   }
 }
