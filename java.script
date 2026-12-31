@@ -1,0 +1,71 @@
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener("resize", resize);
+
+function burst() {
+  const x = Math.random() * canvas.width;
+  const y = Math.random() * canvas.height * 0.65;
+
+  const colors = ["#ffd27d", "#ff8fab", "#fff0c2", "#e8a96b"];
+
+  const color = colors[Math.floor(Math.random() * colors.length)];
+
+  for (let i = 0; i < 70; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 4 + 1;
+
+    particles.push({
+      x,
+      y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      alpha: 1,
+      color
+    });
+  }
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach((p, i) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.025;
+    p.alpha -= 0.012;
+
+    ctx.globalAlpha = Math.max(p.alpha, 0);
+    ctx.fillStyle = p.color;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (p.alpha <= 0) particles.splice(i, 1);
+  });
+
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+setInterval(burst, 900);
+
+for (let i = 0; i < 5; i++) {
+  setTimeout(burst, i * 350);
+}
+
+function enterSurprise() {
+  alert("Our next chapter begins... ❤️");
+}
