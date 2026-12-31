@@ -16,7 +16,7 @@ function burst() {
   const x = Math.random() * canvas.width;
   const y = Math.random() * canvas.height * 0.65;
 
-  const colors = ["#ffd27d", "#ff8fab", "#fff0c2", "#e8a96b"];
+  const colors = ["#ffd27d","#ff8fab","#fff0c2","#e8a96b"];
 
   const color = colors[Math.floor(Math.random() * colors.length)];
 
