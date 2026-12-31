@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy New Year, Kannaya ❤️</title>
+  <title>A Surprise for Kannaya ❤️</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,7 +15,69 @@
 
   <main>
 
-    <section class="welcome-screen">
+    <!-- FIRST SCREEN: CLOSED GIFT -->
+    <section class="gift-screen" id="giftScreen">
+
+      <p class="gift-eyebrow">A LITTLE SURPRISE FOR YOU</p>
+
+      <h1 class="gift-heading">
+        Someone has a
+        <span>special surprise...</span>
+      </h1>
+
+      <p class="gift-instruction">
+        Tap the gift 15 times to unwrap your surprise ❤️
+      </p>
+
+      <button
+        class="gift-button"
+        id="giftButton"
+        onclick="tapGift()"
+        aria-label="Tap to unwrap your surprise"
+      >
+        <div class="gift-glow"></div>
+
+        <div class="gift-box" id="giftBox">
+
+          <div class="gift-lid">
+            <div class="lid-ribbon"></div>
+            <div class="bow">
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="gift-base">
+            <div class="box-ribbon"></div>
+            <div class="gift-heart">♥</div>
+          </div>
+
+        </div>
+      </button>
+
+      <div class="progress-area">
+        <p class="progress-text">
+          UNWRAPPING YOUR SURPRISE
+        </p>
+
+        <div class="heart-progress" id="heartProgress">
+          <span>♡</span><span>♡</span><span>♡</span>
+          <span>♡</span><span>♡</span><span>♡</span>
+          <span>♡</span><span>♡</span><span>♡</span>
+          <span>♡</span><span>♡</span><span>♡</span>
+          <span>♡</span><span>♡</span><span>♡</span>
+        </div>
+
+        <p class="tap-count" id="tapCount">0 / 15</p>
+      </div>
+
+      <p class="gift-footer">MADE WITH LOVE · 2027</p>
+
+    </section>
+
+
+    <!-- SECOND SCREEN: NEW YEAR REVEAL -->
+    <section class="welcome-screen hidden" id="welcomeScreen">
 
       <div class="top-decoration">♡ ✧ ♡</div>
 
@@ -51,7 +113,7 @@
           Begin our next chapter ✨
         </button>
 
-        <div class="card-decoration bottom-decoration">✦</div>
+        <div class="card-decoration">✦</div>
 
       </div>
 
@@ -64,7 +126,9 @@
 
     </section>
 
-    <section class="next-section" id="next">
+
+    <!-- THIRD SCREEN -->
+    <section class="next-section hidden" id="next">
 
       <div class="top-decoration">♡ ✧ ♡</div>
 
