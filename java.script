@@ -1,4 +1,4 @@
-
+console.log("SCRIPT CONNECTED!");
 const canvas = document.getElementById("fireworks");
 const ctx = canvas.getContext("2d");
 
