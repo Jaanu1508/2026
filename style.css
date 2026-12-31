@@ -313,8 +313,9 @@ main {
   100% { transform: scale(1.08); }
 }
 
-.gift-box.opened .gift-glow {
+.gift-button:has(.gift-box.opened) .gift-glow {
   opacity: 1;
+  filter: blur(45px);
 }
 
 /* 15 HEART PROGRESS */
@@ -571,5 +572,15 @@ h2 {
 
   h2 {
     font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }
